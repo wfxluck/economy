@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const host = '127.0.0.1';
+const host = '127.0.0.0';
 const port = 2928;
 const pagePath = path.join(__dirname, 'index.html');
 const knownStocks = {
