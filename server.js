@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const host = '127.0.0.1';
-const port = 8000;
+const port = 2928;
 const pagePath = path.join(__dirname, 'index.html');
 const knownStocks = {
   SZ399001: { name: '深证成指', market: '深圳市场', price: 10398.5, change_pct: 0.68 },
