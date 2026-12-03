@@ -10,7 +10,7 @@
 npm start
 ```
 
-然后打开 <http://0.0.0.0:2928>。
+然后打开 <http://bupt.ibyteai.com:22928/>。
 
 ## API
 
