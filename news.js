@@ -16,6 +16,12 @@ function clean(value) {
     .replace(/\s+/gu, ' ').trim();
 }
 
+async function readPayload(response) {
+  const body = (await response.text()).trim();
+  const wrapped = /^(?:\/\*\s*\*\/\s*)?[A-Za-z_$][\w$]*\s*\(([\s\S]*)\)\s*;?$/.exec(body);
+  return JSON.parse(wrapped ? wrapped[1] : body);
+}
+
 async function download(query) {
   const url = new URL('https://search-api-web.eastmoney.com/search/jsonp');
   const callback = 'marketNews';
@@ -24,9 +30,7 @@ async function download(query) {
   url.search = new URLSearchParams({ cb: callback, param: JSON.stringify(params), _: String(Date.now()) });
   const response = await fetch(url, { signal: AbortSignal.timeout(9000), headers: { Referer: 'https://so.eastmoney.com/', 'User-Agent': 'Mozilla/5.0', Accept: '*/*' } });
   if (!response.ok) throw Error('新闻源 HTTP ' + response.status);
-  const body = (await response.text()).trim();
-  const wrapped = /^marketNews\s*\(([\s\S]*)\)\s*;?$/.exec(body);
-  const result = JSON.parse(wrapped ? wrapped[1] : body);
+  const result = await readPayload(response);
   const rows = result.result?.cmsArticleWeb;
   if (!Array.isArray(rows)) throw Error('新闻源返回格式异常');
   return rows;
@@ -34,19 +38,21 @@ async function download(query) {
 
 function parseRow(raw) {
   const title = clean(raw.title ?? raw.art_title);
-  const summary = clean(raw.content ?? raw.art_content);
-  const published = clean(raw.date ?? raw.showTime);
+  const summary = clean(raw.content ?? raw.art_content ?? raw.intro);
+  const published = clean(raw.date ?? raw.showTime ?? raw.showtime);
   const link = raw.url ?? raw.articleUrl;
-  if (!title || !summary || !/^https?:\/\//i.test(link || '')) return null;
-  const url = new URL(link);
+  if (!title || !/^https?:\/\//i.test(link || '')) return null;
+  let url;
+  try { url = new URL(link); } catch { return null; }
   return { title, summary, published, url: url.href, publisher: clean(raw.mediaName ?? raw.source), raw };
 }
 
 async function fetchList(url, referer, field) {
   const response = await fetch(url, { headers: { Referer: referer, 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(9000) });
   if (!response.ok) throw Error('HTTP ' + response.status);
-  const rows = (await response.json())[field];
-  if (!Array.isArray(rows)) throw Error('数据源格式异常');
+  const payload = await readPayload(response);
+  const rows = payload?.[field];
+  if (!Array.isArray(rows)) throw Error(url.hostname + ' 缺少列表字段 ' + field + '，返回字段 ' + Object.keys(payload || {}).slice(0, 10).join(', '));
   return rows;
 }
 
@@ -71,6 +77,22 @@ async function reports(query) {
 }
 
 const sources = {
+  market: { name: '新浪财经 · 股票频道', async download() {
+    const response = await fetch('https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2516&num=20&page=1', {
+      signal: AbortSignal.timeout(9000), headers: { Referer: 'https://finance.sina.com.cn/' }
+    });
+    if (!response.ok) throw Error('新浪财经 HTTP ' + response.status);
+    const rows = (await readPayload(response)).result?.data;
+    if (!Array.isArray(rows)) throw Error('新浪财经返回格式异常');
+    return rows;
+  }, parse(raw) {
+    const item = parseRow(raw);
+    if (!item) return null;
+    const stamp = Number(raw.ctime);
+    if (stamp > 0 && Number.isFinite(stamp)) item.published = new Date(stamp * 1000).toISOString();
+    item.publisher = clean(raw.media_name || raw.wap_media_name) || '新浪财经';
+    return item;
+  } },
   news: { name: '东方财富新闻', download, parse: parseRow },
   announcement: { name: '巨潮资讯公告', download: announcements, parse(raw) {
     const title = clean(raw.announcementTitle);

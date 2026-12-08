@@ -16,19 +16,20 @@
   <div class="topline"><span>市场版 · 第 01 版</span><span id="today"></span><span class="right status"><i></i><span id="connection">连接行情服务</span></span></div>
   <header class="masthead"><div class="edition">THE MARKET GAZETTE · FINANCIAL DAILY</div><h1>市场报</h1><div class="sub">洞察市场 · 记录价值 &nbsp; | &nbsp; MARKET · BUSINESS · CAPITAL</div></header>
   <div class="ticker" aria-label="市场摘要"><b>市场速览</b><span>沪深 300 <b class="up">+0.42%</b></span><span>上证指数 <b class="up">+0.31%</b></span><span>创业板指 <b class="down">−0.18%</b></span><span>恒生指数 <b class="up">+0.76%</b></span><span>纳斯达克 <b class="down">−0.24%</b></span></div>
-  <section class="lead"><div><div class="kicker">今日市场 · 数据观察</div><h2>行情起伏之间，<br>寻找数字背后的脉络。</h2><div class="dek">输入股票代码，查看报价、日内走势与核心指标。当前展示为本地模拟行情，用于验证前后端交互流程。</div><form class="search" id="searchForm"><input id="symbolInput" value="SZ399001" placeholder="输入代码，例如 600519、AAPL" autocomplete="off" aria-label="股票代码"><button type="submit">查 看 行 情</button><div class="suggestions" id="suggestions" hidden></div></form><div class="error" id="error" role="status"></div></div>
+  <section class="lead"><div><div class="kicker">今日市场 · 数据观察</div><h2>行情起伏之间，<br>寻找数字背后的脉络。</h2><div class="dek">输入股票代码，查看报价、日内走势与核心指标。报价卡使用模拟数据，走势图标注行情来源。</div><form class="search" id="searchForm"><input id="symbolInput" value="SZ399001" placeholder="输入代码，例如 600519、AAPL" autocomplete="off" aria-label="股票代码"><button type="submit">查 看 行 情</button><div class="suggestions" id="suggestions" hidden></div></form><div class="error" id="error" role="status"></div></div>
     <article class="quote"><div class="quote-top"><span id="market">深圳市场</span><span class="badge">模拟行情</span></div><div><div class="stock-name" id="stockName">深证成指</div><div class="symbol" id="stockSymbol">SZ399001</div></div><div><div class="price" id="price">—</div><div class="change" id="change">—</div></div><div class="quote-note">报价延迟说明 · 本页面使用 Mock 数据</div></article>
   </section>
   <section class="content"><div><div class="section-head"><h3>盘中走势</h3><div class="range"><button class="active" type="button">分时</button><button type="button">日线</button><button type="button">周线</button></div></div><div class="chart-wrap"><svg id="chart" viewBox="0 0 720 248" role="img" aria-label="日内模拟价格走势"></svg></div><div class="chart-caption"><span>09:30</span><span>11:30</span><span>13:00</span><span>15:00</span></div>
+      <p id="chartSource"></p><label>逐点查看 <input type="range" id="chartPicker" min="0" max="0" value="0"></label><p id="chartDetail"></p><label><input type="checkbox" id="forecastToggle"> 显示未来 5 个周期的走势预测</label><p id="forecastNote"></p>
       <div class="section-head" style="margin-top:26px"><h3>行情指标</h3><span>MARKET DATA</span></div><div class="metrics"><div class="metric"><label>今开</label><strong id="open">—</strong></div><div class="metric"><label>昨收</label><strong id="prevClose">—</strong></div><div class="metric"><label>最高</label><strong id="high">—</strong></div><div class="metric"><label>最低</label><strong id="low">—</strong></div><div class="metric"><label>成交量</label><strong id="volume">—</strong></div><div class="metric"><label>成交额</label><strong id="turnover">—</strong></div><div class="metric"><label>市盈率</label><strong id="pe">—</strong></div><div class="metric"><label>总市值</label><strong id="marketCap">—</strong></div></div></div>
-    <aside class="side"><div class="section-head"><h3>市场简讯</h3><span>MARKET NOTES</span></div><article class="story"><small>数据说明 · 01</small><h4>先看报价，再看走势</h4><p>报价、涨跌幅与盘中曲线均由本地 Mock 接口生成，便于演示代码检索到行情展示的完整流程。</p></article><article class="story"><small>市场观察 · 02</small><h4>红涨绿跌，沿用市场惯例</h4><p>涨跌颜色采用国内行情常见配色。图表与指标随所选代码同步更新。</p></article><div class="section-head" style="margin-top:18px"><h3>关注代码</h3><span>WATCHLIST</span></div><table class="market-table"><thead><tr><th>名称</th><th>代码</th><th style="text-align:right">涨跌幅</th></tr></thead><tbody id="watchRows"><tr><td>深证成指</td><td>SZ399001</td><td class="up">+0.68%</td></tr><tr><td>贵州茅台</td><td>SH600519</td><td class="up">+1.26%</td></tr><tr><td>宁德时代</td><td>SZ300750</td><td class="up">+1.83%</td></tr><tr><td>比亚迪</td><td>SZ002594</td><td class="down">−0.74%</td></tr><tr><td>招商银行</td><td>SH600036</td><td class="up">+0.41%</td></tr><tr><td>中国平安</td><td>SH601318</td><td class="up">+0.92%</td></tr><tr><td>美的集团</td><td>SZ000333</td><td class="up">+0.56%</td></tr><tr><td>中芯国际</td><td>SH688981</td><td class="down">−1.08%</td></tr><tr><td>紫金矿业</td><td>SH601899</td><td class="up">+2.14%</td></tr><tr><td>药明康德</td><td>SH603259</td><td class="down">−0.63%</td></tr><tr><td>苹果公司</td><td>AAPL</td><td class="up">+0.37%</td></tr><tr><td>英伟达</td><td>NVDA</td><td class="down">−1.14%</td></tr></tbody></table><div class="pager" id="watchPager"></div></aside></section>
+    <aside class="side"><div class="section-head"><h3>市场简讯</h3><span>MARKET NOTES</span></div><p id="briefStatus" role="status">正在读取 A 股市场新闻…</p><div id="marketBriefs"></div><div class="section-head" style="margin-top:18px"><h3>关注代码</h3><span>WATCHLIST</span></div><table class="market-table"><thead><tr><th>名称</th><th>代码</th><th style="text-align:right">涨跌幅</th></tr></thead><tbody id="watchRows"><tr><td>深证成指</td><td>SZ399001</td><td class="up">+0.68%</td></tr><tr><td>贵州茅台</td><td>SH600519</td><td class="up">+1.26%</td></tr><tr><td>宁德时代</td><td>SZ300750</td><td class="up">+1.83%</td></tr><tr><td>比亚迪</td><td>SZ002594</td><td class="down">−0.74%</td></tr><tr><td>招商银行</td><td>SH600036</td><td class="up">+0.41%</td></tr><tr><td>中国平安</td><td>SH601318</td><td class="up">+0.92%</td></tr><tr><td>美的集团</td><td>SZ000333</td><td class="up">+0.56%</td></tr><tr><td>中芯国际</td><td>SH688981</td><td class="down">−1.08%</td></tr><tr><td>紫金矿业</td><td>SH601899</td><td class="up">+2.14%</td></tr><tr><td>药明康德</td><td>SH603259</td><td class="down">−0.63%</td></tr><tr><td>苹果公司</td><td>AAPL</td><td class="up">+0.37%</td></tr><tr><td>英伟达</td><td>NVDA</td><td class="down">−1.14%</td></tr></tbody></table><div class="pager" id="watchPager"></div></aside></section>
   <section id="news" aria-labelledby="newsHeading">
     <div class="section-head"><h3 id="newsHeading">当前标的场外信息</h3><span>随行情自动切换 · 新闻 · 公告 · 研报</span></div>
     <p id="newsStock" class="kicker">等待选择股票</p>
     <p id="newsStatus" role="status">在上方行情搜索框选择股票，相关场外信息会自动更新。</p>
     <div id="newsResults"></div>
   </section>
-  <footer class="foot"><span>市场报 · 学生课程项目</span><span>报价与走势图使用模拟数据</span></footer>
+  <footer class="foot"><span>市场报 · 学生课程项目</span><span>报价卡与关注列表使用模拟数据</span></footer>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -107,6 +108,35 @@
     await loadPage(1);
   }
   const evidenceQuery = new URLSearchParams(location.search).get('news');
+  async function loadMarketBriefs() {
+    const status = $('briefStatus');
+    try {
+      const data = await api('/api/v1/market-briefs');
+      status.textContent = data.mode === 'offline' ? '来源暂时离线，显示已保存的报道。' : '';
+      if (!data.items.length) status.textContent += '暂无相关报道。';
+      for (const item of data.items) {
+        const article = document.createElement('article');
+        article.className = 'story';
+        const meta = document.createElement('small');
+        meta.textContent = [item.published, item.publisher || data.source].filter(Boolean).join(' · ');
+        const heading = document.createElement('h4');
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = item.title;
+        heading.append(link);
+        const excerpt = document.createElement('p');
+        const summary = item.summary || '';
+        excerpt.textContent = summary.length > 90 ? summary.slice(0, 90) + '…' : summary;
+        article.append(meta, heading, excerpt);
+        $('marketBriefs').append(article);
+      }
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  }
+  if (!evidenceQuery) loadMarketBriefs();
   if (evidenceQuery) {
     for (const section of document.querySelectorAll('.ticker,.lead,.content')) section.style.display = 'none';
     showNews(evidenceQuery);
@@ -114,12 +144,66 @@
   $('today').textContent = new Intl.DateTimeFormat('zh-CN', {year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
   const format = (value) => Number(value).toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
   async function api(path) { const response = await fetch(path); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || '行情请求失败'); return payload; }
-  function drawChart(points, positive) {
-    const values = points.map((point) => point.value), min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
-    const coords = points.map((point, index) => [18 + index * 684 / (points.length - 1), 210 - ((point.value - min) / span) * 176]);
-    const path = coords.map(([x,y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-    $('chart').innerHTML = `<defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${positive?'#b62822':'#16714e'}" stop-opacity=".19"/><stop offset="100%" stop-color="${positive?'#b62822':'#16714e'}" stop-opacity="0"/></linearGradient></defs><line class="gridline" x1="0" y1="42" x2="720" y2="42"/><line class="gridline" x1="0" y1="124" x2="720" y2="124"/><line class="gridline" x1="0" y1="210" x2="720" y2="210"/><path class="chart-area" d="${path} L702,230 L18,230 Z"/><path class="chart-line" style="stroke:${positive?'#b62822':'#16714e'}" d="${path}"/>`;
+  function drawChart(history) {
+    const points = history.points;
+    const unit = { '1D': history.is_mock ? '5分钟' : '1分钟', daily:'交易日', weekly:'周' }[selectedRange];
+    const tail = points.slice(-21);
+    const last = points.at(-1).value;
+    const predictions = [];
+    if ($('forecastToggle').checked && tail.length >= 6) {
+      const drift = Math.log(last / tail[0].value) / (tail.length - 1);
+      for (let step = 1; step <= 5; step++) {
+        predictions.push({ value:last * Math.exp(drift * step), time:'预测 +' + step + ' 个周期（' + unit + '）' });
+      }
+    }
+    const series = points.concat(predictions);
+    const values = series.map(p => p.value);
+    const min = Math.min(...values), max = Math.max(...values);
+    const x = i => 60 + 642 * i / Math.max(1, series.length - 1);
+    const y = v => max === min ? 124 : 215 - 184 * (v - min) / (max - min);
+    const coords = series.map((p,i) => x(i).toFixed(2) + ',' + y(p.value).toFixed(2));
+    const ticks = Array.from({length:5}, (_,i) => {
+      const value = min + (max-min) * i / 4;
+      return '<line class="gridline" x1="60" x2="702" y1="'+y(value)+'" y2="'+y(value)+'"/><text class="axis" x="54" text-anchor="end" y="'+y(value)+'">'+format(value)+'</text>';
+    });
+    const color = last >= points[0].value ? '#b62822' : '#16714e';
+    $('chart').innerHTML = ticks.join('') + '<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+coords.slice(0,points.length).join(' ')+'"/>' +
+      '<polyline fill="none" stroke="#26538a" stroke-width="2" stroke-dasharray="5 4" points="'+coords.slice(points.length-1).join(' ')+'"/><circle id="chartCursor" r="4" fill="#252525"/>';
+    const picker = $('chartPicker');
+    picker.max = String(series.length - 1);
+    function inspect(index) {
+      picker.value = index;
+      const point = series[index];
+      $('chartCursor').setAttribute('cx', x(index));
+      $('chartCursor').setAttribute('cy', y(point.value));
+      const fields = [point.time, '价格 ' + format(point.value)];
+      for (const [key,label] of [['open','开'],['high','高'],['low','低'],['volume','成交量']]) {
+        if (Number.isFinite(point[key])) fields.push(label + ' ' + point[key].toLocaleString('zh-CN'));
+      }
+      $('chartDetail').textContent = fields.join('　');
+    }
+    picker.oninput = () => inspect(Number(picker.value));
+    $('chart').onpointermove = event => {
+      const svg = $('chart'), position = svg.createSVGPoint();
+      position.x = event.clientX; position.y = event.clientY;
+      const local = position.matrixTransform(svg.getScreenCTM().inverse());
+      inspect(Math.max(0, Math.min(series.length - 1, Math.round((local.x - 60) / 642 * (series.length - 1)))));
+    };
+    inspect(points.length - 1);
+    $('chartSource').textContent = history.is_mock
+      ? '模拟走势 · 依据' + history.source + '于 ' + history.anchorTime + ' 的实际价格 ' + format(history.anchorPrice) + ' 推演'
+      : (history.mode === 'offline' ? '行情源离线 · 已保存行情' : '历史行情') + ' · ' + history.source + '　截至 ' + points.at(-1).time;
+    $('forecastNote').textContent = predictions.length ? (history.is_mock ? '模拟预测' : '趋势预测') + ' · 蓝色虚线按最近 ' + (tail.length-1) + ' 个周期的平均对数收益率外推，5 个周期后约 ' + format(predictions.at(-1).value) : ($('forecastToggle').checked ? '至少需要 6 个价格点才能预测。' : '');
+    const caption = document.querySelector('.chart-caption');
+    caption.replaceChildren();
+    for (let i = 0; i < 4; i++) {
+      const tick = document.createElement('span');
+      tick.textContent = series[Math.round(i * (series.length - 1) / 3)].time;
+      caption.append(tick);
+    }
   }
+  let shownHistory;
+  $('forecastToggle').onchange = () => { if (shownHistory) drawChart(shownHistory); };
   let currentQuote;
   let selectedRange = '1D';
   let chartRequest = 0;
@@ -127,23 +211,21 @@
   async function refreshChart() {
     if (!currentQuote) return;
     const request = ++chartRequest;
-    const title = { '1D':'分时走势', daily:'日线 · 60 个模拟交易日', weekly:'周线 · 26 周' }[selectedRange];
+    const title = { '1D':'分时走势', daily:'日收盘价', weekly:'周收盘价' }[selectedRange];
     document.querySelector('.content .section-head h3').textContent = title;
     const caption = document.querySelector('.chart-caption');
     caption.textContent = '正在读取…';
+    shownHistory = null;
+    $('chart').onpointermove = null;
+    $('chartPicker').oninput = null;
+    for (const id of ['chartSource','chartDetail','forecastNote']) $(id).textContent = '';
     $('chart').replaceChildren();
     $('chart').setAttribute('aria-label', currentQuote.name + ' ' + title);
     try {
       const history = await api('/api/v1/stocks/' + encodeURIComponent(currentQuote.symbol) + '/history?range=' + selectedRange);
       if (request !== chartRequest) return;
-      const points = history.points;
-      drawChart(points, points.at(-1).value >= points[0].value);
-      caption.replaceChildren();
-      for (let i = 0; i < 4; i++) {
-        const tick = document.createElement('span');
-        tick.textContent = points[Math.round(i * (points.length - 1) / 3)].time;
-        caption.append(tick);
-      }
+      shownHistory = history;
+      drawChart(history);
     } catch (error) {
       if (request === chartRequest) caption.textContent = error.message;
     }
