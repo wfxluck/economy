@@ -2,13 +2,21 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const host = '127.0.0.0';
-const port = 2928;
+const host = '0.0.0.0';
+const port = Number(process.env.PORT) || 22928;
 const pagePath = path.join(__dirname, 'index.html');
 const knownStocks = {
   SZ399001: { name: '深证成指', market: '深圳市场', price: 10398.5, change_pct: 0.68 },
   SH600519: { name: '贵州茅台', market: '上海市场', price: 1468.2, change_pct: 1.26 },
   SZ000001: { name: '平安银行', market: '深圳市场', price: 11.42, change_pct: -0.52 },
+  SZ300750: { name: '宁德时代', market: '深圳市场', price: 248.6, change_pct: 1.83 },
+  SZ002594: { name: '比亚迪', market: '深圳市场', price: 326.8, change_pct: -0.74 },
+  SH600036: { name: '招商银行', market: '上海市场', price: 39.52, change_pct: 0.41 },
+  SH601318: { name: '中国平安', market: '上海市场', price: 58.16, change_pct: 0.92 },
+  SZ000333: { name: '美的集团', market: '深圳市场', price: 74.35, change_pct: 0.56 },
+  SH688981: { name: '中芯国际', market: '上海市场', price: 96.72, change_pct: -1.08 },
+  SH601899: { name: '紫金矿业', market: '上海市场', price: 17.84, change_pct: 2.14 },
+  SH603259: { name: '药明康德', market: '上海市场', price: 61.28, change_pct: -0.63 },
   AAPL: { name: '苹果公司', market: 'NASDAQ', price: 271.4, change_pct: 0.37 },
   NVDA: { name: '英伟达', market: 'NASDAQ', price: 186.25, change_pct: -1.14 },
 };
@@ -44,9 +52,29 @@ function json(response, status, payload) {
   response.end(body);
 }
 
-const server = http.createServer((request, response) => {
+const news = require('./news');
+const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || `${host}:${port}`}`);
   if (request.method !== 'GET') return json(response, 405, { error: '仅支持 GET 请求' });
+  if (url.pathname === '/api/v1/news') {
+    const query = (url.searchParams.get('q') || '').trim();
+    if (!query || query.length > 80) return json(response, 400, { error: '请输入 1 至 80 个字符的股票代码或关键词' });
+    try {
+      const source = url.searchParams.get('source') || 'news';
+      if (!['news', 'announcement', 'report'].includes(source)) return json(response, 400, { error: '未知来源' });
+      const date = url.searchParams.get('date') || '';
+      if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return json(response, 400, { error: '日期格式应为 YYYY-MM-DD' });
+      const page = Number(url.searchParams.get('page') || 1);
+      const pageSize = Number(url.searchParams.get('pageSize') || 5);
+      if (!Number.isInteger(page) || page < 1 || !Number.isInteger(pageSize) || pageSize < 1 || pageSize > 50) {
+        return json(response, 400, { error: '页码必须为正整数，每页最多 50 条' });
+      }
+      return json(response, 200, await news.search(query, source, { date, page, pageSize }));
+    } catch (error) {
+      console.error('新闻检索失败', error.cause?.message || error.message);
+      return json(response, 503, { error: '未能读取或保存新闻，请检查服务端网络和数据目录后重试。' });
+    }
+  }
 
   if (url.pathname === '/api/v1/health') {
     return json(response, 200, { status: 'ok', data_source: 'mock' });
@@ -86,17 +114,40 @@ const server = http.createServer((request, response) => {
     const symbol = decodeURIComponent(historyMatch[1]).toUpperCase();
     if (!/^[A-Z0-9.^_-]{1,16}$/.test(symbol)) return json(response, 400, { error: '股票代码格式不正确' });
     const stock = stockFor(symbol);
-    const seed = [...symbol].reduce((sum, char) => sum + char.codePointAt(0), 0);
+    const range = url.searchParams.get('range') || '1D';
+    if (!['1D', 'daily', 'weekly'].includes(range)) return json(response, 400, { error: '未知图表周期' });
+    const seed = [...symbol].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) >>> 0, 0);
     const random = stableRandom(seed);
-    const value = stock.price * (1 - stock.change_pct / 100);
-    let current = value;
-    const points = Array.from({ length: 48 }, (_, index) => {
-      current = Math.max(0.01, current * (1 + (random() - 0.5) * 0.007));
-      const minute = index + 30;
-      return { time: `${String(9 + Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`, value: Number(current.toFixed(2)) };
-    });
-    points[points.length - 1].value = stock.price;
-    return json(response, 200, { symbol, range: '1D', points });
+    let current = stock.price;
+    const points = [];
+    if (range === '1D') {
+      const usMarket = stock.market === 'NASDAQ';
+      const count = usMarket ? 79 : 49;
+      for (let i = count - 1; i >= 0; i--) {
+        const minutes = 570 + i * 5 + (!usMarket && i > 24 ? 90 : 0);
+        const time = String(Math.floor(minutes / 60)).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
+        points.push({ time, value: Number(current.toFixed(2)) });
+        current *= 1 + (random() - 0.5) * 0.003;
+      }
+    } else {
+      const date = new Date();
+      let lastWeek = '';
+      for (let days = 0; days < 135; date.setUTCDate(date.getUTCDate() - 1)) {
+        const weekday = date.getUTCDay();
+        if (weekday === 0 || weekday === 6) continue;
+        const monday = new Date(date);
+        monday.setUTCDate(date.getUTCDate() - weekday + 1);
+        const week = monday.toISOString().slice(0, 10);
+        if (range === 'daily' || week !== lastWeek) {
+          points.push({ time: date.toISOString().slice(0, 10), value: Number(current.toFixed(2)) });
+        }
+        lastWeek = week;
+        current *= 1 + (random() - 0.5) * 0.035;
+        days++;
+        if (points.length === (range === 'daily' ? 60 : 26)) break;
+      }
+    }
+    return json(response, 200, { symbol, range, points: points.reverse() });
   }
 
   if (url.pathname === '/' || url.pathname === '/index.html') {
@@ -106,4 +157,4 @@ const server = http.createServer((request, response) => {
   return json(response, 404, { error: '未找到请求资源' });
 });
 
-server.listen(port, host, () => console.log(`财经报纸行情站已启动：http://${host}:${port}`));
+server.listen(port, host, () => console.log(`财经报纸行情站已启动，监听端口 ${port}`));

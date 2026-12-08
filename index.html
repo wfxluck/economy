@@ -8,6 +8,7 @@
   <style>
     :root{--paper:#f4f0e7;--ink:#171717;--muted:#6d6a63;--rule:#24221e;--red:#b62822;--green:#16714e;--serif:"Iowan Old Style","Songti SC","SimSun",serif;--sans:"Arial","Microsoft YaHei",sans-serif}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif)}button,input{font:inherit;color:inherit}.page{max-width:1160px;margin:auto;padding:25px 42px 48px}.topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding:0 0 10px;font:11px var(--sans);letter-spacing:.12em;text-transform:uppercase}.topline .status{display:flex;gap:8px;align-items:center}.status i{width:7px;height:7px;border-radius:50%;background:var(--green)}.masthead{text-align:center;border-bottom:4px double var(--rule);padding:17px 0 15px}.masthead .edition{font:11px var(--sans);letter-spacing:.25em;color:var(--muted)}h1{margin:2px 0 0;font-size:clamp(44px,8vw,90px);line-height:1;letter-spacing:.02em;font-weight:900}.masthead .sub{margin-top:8px;font:12px var(--sans);letter-spacing:.22em}.ticker{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--rule);padding:10px 0;overflow:auto;white-space:nowrap;font:12px var(--sans)}.ticker span{color:var(--muted)}.ticker b{font-weight:700}.ticker .up{color:var(--red)}.ticker .down{color:var(--green)}.lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr);gap:32px;padding:27px 0 22px;border-bottom:1px solid var(--rule)}.kicker{font:11px var(--sans);letter-spacing:.2em;color:var(--red);text-transform:uppercase}.lead h2{font-size:clamp(29px,4vw,48px);line-height:1.12;margin:8px 0 12px}.dek{font-size:17px;line-height:1.65;color:#49463f;max-width:650px}.search{display:flex;max-width:440px;margin-top:21px;border-bottom:2px solid var(--ink);position:relative}.search input{width:100%;border:0;background:transparent;padding:12px 5px;outline:0;font:15px var(--sans)}.search button{border:0;background:var(--ink);color:var(--paper);padding:0 18px;font:12px var(--sans);letter-spacing:.1em;cursor:pointer}.suggestions{position:absolute;z-index:2;top:46px;left:0;right:0;background:#fbf8f0;border:1px solid #b6b0a5;box-shadow:0 5px 12px #0002;font:13px var(--sans)}.suggestions button{display:flex;width:100%;justify-content:space-between;background:none;color:var(--ink);padding:10px;border-bottom:1px solid #ddd8cd;text-align:left}.suggestions button:hover{background:#eae4d8}.quote{border-left:1px solid var(--rule);padding-left:26px;display:flex;flex-direction:column;justify-content:center}.quote-top{display:flex;justify-content:space-between;align-items:start;font:12px var(--sans);color:var(--muted)}.badge{border:1px solid var(--rule);padding:4px 7px;font-size:10px;letter-spacing:.1em;color:var(--ink)}.stock-name{font-size:22px;font-weight:700;margin:7px 0}.symbol{font:11px var(--sans);letter-spacing:.13em;color:var(--muted)}.price{font:clamp(39px,5vw,57px) var(--sans);letter-spacing:-.05em;font-weight:600;margin:18px 0 1px;line-height:1}.change{font:15px var(--sans);font-weight:600}.up{color:var(--red)}.down{color:var(--green)}.quote-note{font:11px var(--sans);color:var(--muted);margin-top:15px}.content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:30px;padding:22px 0}.section-head{display:flex;align-items:end;justify-content:space-between;border-bottom:2px solid var(--rule);padding-bottom:7px;margin-bottom:10px}.section-head h3{font-size:21px;margin:0}.section-head span{font:10px var(--sans);letter-spacing:.12em;color:var(--muted)}.chart-wrap{height:248px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.gridline{stroke:#d4cfc4;stroke-width:1;stroke-dasharray:2 5}.axis{fill:#777168;font:10px var(--sans)}.chart-line{fill:none;stroke:var(--red);stroke-width:2.4}.chart-area{fill:url(#fade)}.chart-caption{display:flex;justify-content:space-between;border-top:1px solid #a9a398;padding-top:8px;font:11px var(--sans);color:var(--muted)}.range{display:flex;gap:4px}.range button{border:0;background:transparent;padding:3px 6px;color:var(--muted);font:11px var(--sans);cursor:pointer}.range button.active{background:var(--ink);color:var(--paper)}.metrics{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--rule);margin-top:22px}.metric{padding:12px 5px;border-bottom:1px solid #bdb7aa}.metric:nth-child(odd){border-right:1px solid #bdb7aa}.metric:nth-child(even){padding-left:14px}.metric label{display:block;font:11px var(--sans);color:var(--muted);margin-bottom:7px}.metric strong{font:16px var(--sans);font-weight:600}.side{border-left:1px solid var(--rule);padding-left:23px}.side h3{margin:0;font-size:21px}.story{border-top:1px solid var(--rule);padding:13px 0}.story small{font:10px var(--sans);letter-spacing:.12em;color:var(--red)}.story h4{font-size:18px;line-height:1.35;margin:5px 0}.story p{font-size:13px;line-height:1.6;color:#5c5851;margin:0}.market-table{width:100%;border-collapse:collapse;font:12px var(--sans);margin-top:22px}.market-table th{text-align:left;padding:8px 3px;color:var(--muted);font-weight:400;border-bottom:1px solid var(--rule)}.market-table td{padding:10px 3px;border-bottom:1px solid #bdb7aa}.market-table td:last-child{text-align:right}.foot{display:flex;justify-content:space-between;border-top:4px double var(--rule);padding-top:10px;margin-top:10px;color:var(--muted);font:10px var(--sans);letter-spacing:.08em}.error{color:var(--red);font:12px var(--sans);min-height:18px;margin-top:7px}
+    .pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #bdb7aa;font:12px var(--sans)}.pager button,.pager input{border:1px solid #a9a398;background:transparent;padding:5px 8px}.pager button{cursor:pointer}.pager button:disabled{opacity:.4;cursor:default}.pager input[type=number]{width:62px}.market-table a{color:inherit;text-decoration:underline;text-underline-offset:2px}
     @media(max-width:760px){.page{padding:16px 19px 32px}.topline{font-size:9px}.topline .right{display:none}.masthead{padding:15px 0}.masthead .sub{font-size:10px}.ticker{gap:15px}.lead{grid-template-columns:1fr;gap:20px;padding:22px 0}.quote{border-left:0;border-top:1px solid var(--rule);padding:15px 0 0;display:grid;grid-template-columns:1fr auto;align-items:center}.quote-top{grid-column:1/-1}.stock-name{margin:3px 0}.price{margin:3px 0 0;text-align:right}.change{text-align:right}.quote-note{grid-column:1/-1;margin-top:8px}.content{grid-template-columns:1fr;gap:25px}.side{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}.chart-wrap{height:210px}.lead h2{font-size:34px}}
   </style>
 </head>
@@ -20,11 +21,96 @@
   </section>
   <section class="content"><div><div class="section-head"><h3>盘中走势</h3><div class="range"><button class="active" type="button">分时</button><button type="button">日线</button><button type="button">周线</button></div></div><div class="chart-wrap"><svg id="chart" viewBox="0 0 720 248" role="img" aria-label="日内模拟价格走势"></svg></div><div class="chart-caption"><span>09:30</span><span>11:30</span><span>13:00</span><span>15:00</span></div>
       <div class="section-head" style="margin-top:26px"><h3>行情指标</h3><span>MARKET DATA</span></div><div class="metrics"><div class="metric"><label>今开</label><strong id="open">—</strong></div><div class="metric"><label>昨收</label><strong id="prevClose">—</strong></div><div class="metric"><label>最高</label><strong id="high">—</strong></div><div class="metric"><label>最低</label><strong id="low">—</strong></div><div class="metric"><label>成交量</label><strong id="volume">—</strong></div><div class="metric"><label>成交额</label><strong id="turnover">—</strong></div><div class="metric"><label>市盈率</label><strong id="pe">—</strong></div><div class="metric"><label>总市值</label><strong id="marketCap">—</strong></div></div></div>
-    <aside class="side"><div class="section-head"><h3>市场简讯</h3><span>MARKET NOTES</span></div><article class="story"><small>数据说明 · 01</small><h4>先看报价，再看走势</h4><p>报价、涨跌幅与盘中曲线均由本地 Mock 接口生成，便于演示代码检索到行情展示的完整流程。</p></article><article class="story"><small>市场观察 · 02</small><h4>红涨绿跌，沿用市场惯例</h4><p>涨跌颜色采用国内行情常见配色。图表与指标随所选代码同步更新。</p></article><div class="section-head" style="margin-top:18px"><h3>关注代码</h3><span>WATCHLIST</span></div><table class="market-table"><thead><tr><th>名称</th><th>代码</th><th style="text-align:right">涨跌幅</th></tr></thead><tbody><tr><td>深证成指</td><td>SZ399001</td><td class="up">+0.68%</td></tr><tr><td>贵州茅台</td><td>SH600519</td><td class="up">+1.26%</td></tr><tr><td>苹果公司</td><td>AAPL</td><td class="up">+0.37%</td></tr><tr><td>英伟达</td><td>NVDA</td><td class="down">−1.14%</td></tr></tbody></table></aside></section>
-  <footer class="foot"><span>市场报 · 学生课程项目</span><span>数据为模拟内容，不构成投资建议</span><span>本地服务 · MOCK DATA</span></footer>
+    <aside class="side"><div class="section-head"><h3>市场简讯</h3><span>MARKET NOTES</span></div><article class="story"><small>数据说明 · 01</small><h4>先看报价，再看走势</h4><p>报价、涨跌幅与盘中曲线均由本地 Mock 接口生成，便于演示代码检索到行情展示的完整流程。</p></article><article class="story"><small>市场观察 · 02</small><h4>红涨绿跌，沿用市场惯例</h4><p>涨跌颜色采用国内行情常见配色。图表与指标随所选代码同步更新。</p></article><div class="section-head" style="margin-top:18px"><h3>关注代码</h3><span>WATCHLIST</span></div><table class="market-table"><thead><tr><th>名称</th><th>代码</th><th style="text-align:right">涨跌幅</th></tr></thead><tbody id="watchRows"><tr><td>深证成指</td><td>SZ399001</td><td class="up">+0.68%</td></tr><tr><td>贵州茅台</td><td>SH600519</td><td class="up">+1.26%</td></tr><tr><td>宁德时代</td><td>SZ300750</td><td class="up">+1.83%</td></tr><tr><td>比亚迪</td><td>SZ002594</td><td class="down">−0.74%</td></tr><tr><td>招商银行</td><td>SH600036</td><td class="up">+0.41%</td></tr><tr><td>中国平安</td><td>SH601318</td><td class="up">+0.92%</td></tr><tr><td>美的集团</td><td>SZ000333</td><td class="up">+0.56%</td></tr><tr><td>中芯国际</td><td>SH688981</td><td class="down">−1.08%</td></tr><tr><td>紫金矿业</td><td>SH601899</td><td class="up">+2.14%</td></tr><tr><td>药明康德</td><td>SH603259</td><td class="down">−0.63%</td></tr><tr><td>苹果公司</td><td>AAPL</td><td class="up">+0.37%</td></tr><tr><td>英伟达</td><td>NVDA</td><td class="down">−1.14%</td></tr></tbody></table><div class="pager" id="watchPager"></div></aside></section>
+  <section id="news" aria-labelledby="newsHeading">
+    <div class="section-head"><h3 id="newsHeading">当前标的场外信息</h3><span>随行情自动切换 · 新闻 · 公告 · 研报</span></div>
+    <p id="newsStock" class="kicker">等待选择股票</p>
+    <p id="newsStatus" role="status">在上方行情搜索框选择股票，相关场外信息会自动更新。</p>
+    <div id="newsResults"></div>
+  </section>
+  <footer class="foot"><span>市场报 · 学生课程项目</span><span>报价与走势图使用模拟数据</span></footer>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
+  let newsRequest = 0;
+  async function showNews(query, stockName = query) {
+    const request = ++newsRequest;
+    $('newsResults').replaceChildren();
+    $('newsStock').textContent = stockName + ' · ' + query;
+    $('newsStatus').textContent = '正在获取当前标的的场外信息…';
+    const sources = [['news','东方财富财经新闻'], ['announcement','巨潮资讯公司公告'], ['report','东方财富券商研报']];
+    await Promise.all(sources.map(([type, name]) => {
+      const section = document.createElement('section');
+      const title = document.createElement('h3');
+      title.textContent = name;
+      const status = document.createElement('p');
+      status.textContent = '正在查询…';
+      section.append(title, status);
+      $('newsResults').append(section);
+      return renderSource(query, type, section, status, request);
+    }));
+  }
+  async function renderSource(query, type, section, status, request) {
+    section.dataset.source = type;
+    status.className = 'sourceStatus';
+    const loadPage = async (pageNumber = 1, date = '') => {
+    try {
+      const params = new URLSearchParams({source:type,q:query,page:String(pageNumber),pageSize:'5'});
+      if (date) params.set('date', date);
+      const data = await api('/api/v1/news?' + params);
+      if (request !== newsRequest) return;
+      section.querySelectorAll('.story,.pager').forEach(node => node.remove());
+      const mode = {live:'刚刚采集', cached:'缓存数据', offline:'来源离线，显示已保存记录'};
+      status.textContent = [mode[data.mode], new Date(data.fetchedAt).toLocaleString('zh-CN'), date ? '日期 ' + date : '全部日期', '共 ' + data.total + ' 条'].join(' · ');
+      for (const [index, item] of data.items.entries()) {
+        const article = document.createElement('article');
+        article.className = 'story';
+        const meta = document.createElement('small');
+        meta.textContent = [item.publisher || data.source, item.published].filter(Boolean).join(' · ');
+        const heading = document.createElement('h4');
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = item.title;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        heading.append(link);
+        const summary = document.createElement('p');
+        summary.textContent = '清洗后文本　' + item.summary;
+        const details = document.createElement('details');
+        details.open = index === 0;
+        const label = document.createElement('summary');
+        label.textContent = '采集原文（接口 JSON）';
+        const pre = document.createElement('pre');
+        pre.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px';
+        pre.textContent = JSON.stringify(item.raw, null, 2);
+        details.append(label, pre);
+        article.append(meta, heading, summary, details);
+        section.append(article);
+      }
+      const pager = document.createElement('div');
+      pager.className = 'pager';
+      const dateInput = document.createElement('input');
+      dateInput.type = 'date'; dateInput.value = data.date || ''; dateInput.setAttribute('aria-label','按发布日期筛选');
+      dateInput.addEventListener('change', () => loadPage(1, dateInput.value));
+      const pageInput = document.createElement('input');
+      pageInput.type = 'number'; pageInput.min = '1'; pageInput.max = String(data.pageCount); pageInput.value = String(data.page); pageInput.setAttribute('aria-label','跳转页码');
+      pageInput.addEventListener('change', () => loadPage(Number(pageInput.value) || 1, dateInput.value));
+      const label = document.createElement('span'); label.textContent = '第 ' + data.page + ' / ' + data.pageCount + ' 页';
+      const previous = document.createElement('button'); previous.type='button'; previous.textContent='上一页'; previous.disabled=data.page<=1; previous.addEventListener('click',()=>loadPage(data.page-1,dateInput.value));
+      const next = document.createElement('button'); next.type='button'; next.textContent='下一页'; next.disabled=data.page>=data.pageCount; next.addEventListener('click',()=>loadPage(data.page+1,dateInput.value));
+      pager.append(dateInput,label,previous,next,pageInput);
+      section.append(pager);
+    } catch (error) {
+      if (request === newsRequest) status.textContent = error.message;
+    }
+    };
+    await loadPage(1);
+  }
+  const evidenceQuery = new URLSearchParams(location.search).get('news');
+  if (evidenceQuery) {
+    for (const section of document.querySelectorAll('.ticker,.lead,.content')) section.style.display = 'none';
+    showNews(evidenceQuery);
+  }
   $('today').textContent = new Intl.DateTimeFormat('zh-CN', {year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
   const format = (value) => Number(value).toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
   async function api(path) { const response = await fetch(path); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || '行情请求失败'); return payload; }
@@ -34,21 +120,80 @@
     const path = coords.map(([x,y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
     $('chart').innerHTML = `<defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${positive?'#b62822':'#16714e'}" stop-opacity=".19"/><stop offset="100%" stop-color="${positive?'#b62822':'#16714e'}" stop-opacity="0"/></linearGradient></defs><line class="gridline" x1="0" y1="42" x2="720" y2="42"/><line class="gridline" x1="0" y1="124" x2="720" y2="124"/><line class="gridline" x1="0" y1="210" x2="720" y2="210"/><path class="chart-area" d="${path} L702,230 L18,230 Z"/><path class="chart-line" style="stroke:${positive?'#b62822':'#16714e'}" d="${path}"/>`;
   }
+  let currentQuote;
+  let selectedRange = '1D';
+  let chartRequest = 0;
+  let stockRequest = 0;
+  async function refreshChart() {
+    if (!currentQuote) return;
+    const request = ++chartRequest;
+    const title = { '1D':'分时走势', daily:'日线 · 60 个模拟交易日', weekly:'周线 · 26 周' }[selectedRange];
+    document.querySelector('.content .section-head h3').textContent = title;
+    const caption = document.querySelector('.chart-caption');
+    caption.textContent = '正在读取…';
+    $('chart').replaceChildren();
+    $('chart').setAttribute('aria-label', currentQuote.name + ' ' + title);
+    try {
+      const history = await api('/api/v1/stocks/' + encodeURIComponent(currentQuote.symbol) + '/history?range=' + selectedRange);
+      if (request !== chartRequest) return;
+      const points = history.points;
+      drawChart(points, points.at(-1).value >= points[0].value);
+      caption.replaceChildren();
+      for (let i = 0; i < 4; i++) {
+        const tick = document.createElement('span');
+        tick.textContent = points[Math.round(i * (points.length - 1) / 3)].time;
+        caption.append(tick);
+      }
+    } catch (error) {
+      if (request === chartRequest) caption.textContent = error.message;
+    }
+  }
   async function loadStock(symbol) {
+    const request = ++stockRequest;
     $('error').textContent = ''; $('connection').textContent = '正在读取行情…';
     try {
-      const [quote, history] = await Promise.all([api(`/api/v1/stocks/${encodeURIComponent(symbol)}/quote`), api(`/api/v1/stocks/${encodeURIComponent(symbol)}/history`)]);
+      const quote = await api(`/api/v1/stocks/${encodeURIComponent(symbol)}/quote`);
+      if (request !== stockRequest) return;
+      currentQuote = quote;
       const positive = quote.change_pct >= 0, cls = positive ? 'up' : 'down', sign = positive ? '+' : '−';
       $('stockName').textContent = quote.name; $('stockSymbol').textContent = quote.symbol; $('market').textContent = quote.market;
       $('price').textContent = format(quote.price); $('price').className = `price ${cls}`; $('change').textContent = `${sign}${format(Math.abs(quote.change))}  (${sign}${Math.abs(quote.change_pct).toFixed(2)}%)`; $('change').className = `change ${cls}`;
       $('open').textContent = format(quote.open); $('prevClose').textContent = format(quote.prev_close); $('high').textContent = format(quote.high); $('low').textContent = format(quote.low); $('volume').textContent = quote.volume; $('turnover').textContent = quote.turnover; $('pe').textContent = quote.pe; $('marketCap').textContent = quote.market_cap;
-      drawChart(history.points, positive); $('connection').textContent = '行情服务已连接'; $('symbolInput').value = quote.symbol;
-    } catch (error) { $('error').textContent = error.message; $('connection').textContent = '行情请求失败'; }
+      refreshChart(); $('connection').textContent = '行情服务已连接'; $('symbolInput').value = quote.symbol;
+      showNews(quote.symbol, quote.name);
+    } catch (error) { if (request === stockRequest) { $('error').textContent = error.message; $('connection').textContent = '行情请求失败'; } }
   }
   $('searchForm').addEventListener('submit', (event) => { event.preventDefault(); const symbol = $('symbolInput').value.trim(); if (symbol) loadStock(symbol); });
   $('symbolInput').addEventListener('input', async () => { const query = $('symbolInput').value.trim(), box = $('suggestions'); if (query.length < 1) { box.hidden = true; return; } try { const result = await api(`/api/v1/stocks/search?q=${encodeURIComponent(query)}`); box.innerHTML = ''; result.items.forEach((item) => { const button = document.createElement('button'); button.type = 'button'; button.innerHTML = `<span>${item.name}</span><small>${item.symbol}</small>`; button.addEventListener('click', () => { box.hidden = true; loadStock(item.symbol); }); box.append(button); }); box.hidden = !result.items.length; } catch (_) { box.hidden = true; } });
   document.addEventListener('click', (event) => { if (!event.target.closest('.search')) $('suggestions').hidden = true; });
-  document.querySelectorAll('.range button').forEach((button) => button.addEventListener('click', () => { document.querySelectorAll('.range button').forEach((item) => item.classList.remove('active')); button.classList.add('active'); }));
+  const rangeButtons = document.querySelectorAll('.range button');
+  rangeButtons.forEach((button, index) => button.addEventListener('click', () => {
+    selectedRange = ['1D', 'daily', 'weekly'][index];
+    rangeButtons.forEach(item => item.classList.toggle('active', item === button));
+    refreshChart();
+  }));
+  const watchRows = [...$('watchRows').rows];
+  const watchPageSize = 5;
+  function showWatchPage(page) {
+    const pageCount = Math.ceil(watchRows.length / watchPageSize);
+    const currentPage = Math.max(1, Math.min(pageCount, page));
+    watchRows.forEach((row, index) => { row.hidden = index < (currentPage - 1) * watchPageSize || index >= currentPage * watchPageSize; });
+    $('watchPager').replaceChildren();
+    const label = document.createElement('span'); label.textContent = '第 ' + currentPage + ' / ' + pageCount + ' 页';
+    const previous = document.createElement('button'); previous.type = 'button'; previous.textContent = '上一页'; previous.disabled = currentPage === 1; previous.addEventListener('click', () => showWatchPage(currentPage - 1));
+    const next = document.createElement('button'); next.type = 'button'; next.textContent = '下一页'; next.disabled = currentPage === pageCount; next.addEventListener('click', () => showWatchPage(currentPage + 1));
+    $('watchPager').append(label, previous, next);
+  }
+  for (const row of watchRows) {
+    const codeCell = row.cells[1];
+    const symbol = codeCell.textContent.trim();
+    const link = document.createElement('a');
+    link.href = '#';
+    link.textContent = symbol;
+    link.addEventListener('click', event => { event.preventDefault(); loadStock(symbol); window.scrollTo({top:0,behavior:'smooth'}); });
+    codeCell.replaceChildren(link);
+  }
+  showWatchPage(1);
   api('/api/v1/health').then(() => { $('connection').textContent = '行情服务已连接'; loadStock('SZ399001'); }).catch(() => { $('connection').textContent = '行情服务离线'; $('error').textContent = '请先启动本地服务，再刷新页面。'; });
 </script>
 </body>
