@@ -136,6 +136,20 @@ async function tencent(stock, range) {
 }
 
 const activeHistory = new Map();
+function withIndicators(history) {
+  const closes = history.points.map(point => point.value);
+  const points = history.points.map((point, index) => {
+    const window = closes.slice(Math.max(0, index - 19), index + 1);
+    const ma5 = window.length >= 5 ? window.slice(-5).reduce((sum, value) => sum + value, 0) / 5 : null;
+    if (window.length < 20) return { ...point, ma5, bollUpper: null, bollLower: null };
+    const mean = window.reduce((sum, value) => sum + value, 0) / 20;
+    const deviation = Math.sqrt(window.reduce((sum, value) => sum + (value - mean) ** 2, 0) / 20);
+    return { ...point, ma5, bollUpper: mean + 2 * deviation, bollLower: mean - 2 * deviation };
+  });
+  const volumeUnit = history.source === 'Yahoo Finance' ? '股' : '手';
+  return { ...history, volumeUnit, points };
+}
+
 function simulateHistory(record, symbol, range) {
   const prices = record.points.filter(p => Number.isFinite(p.value) && p.value > 0 && p.time);
   if (!prices.length) return null;
@@ -170,6 +184,7 @@ async function readHistory(symbol, range) {
   }
   if (saved && Date.now() - Date.parse(saved.fetchedAt) < (range === '1D' ? 60000 : 900000)) return {...saved, symbol, mode:'cached'};
   const providers = [];
+  let partial;
   if (stock) providers.push(['东方财富', () => eastmoney(stock, range)], ['腾讯证券', () => tencent(stock, range)]);
   providers.push(['Yahoo Finance', async () => (await marketHistory(stock ? stock.exchange + stock.code : symbol, range)).points]);
   for (const [source, getPoints] of providers) {
@@ -177,6 +192,12 @@ async function readHistory(symbol, range) {
       const points = (await getPoints()).filter(p => p.time && Number.isFinite(p.value) && p.value > 0);
       if (!points.length) throw Error('没有有效价格');
       const result = { symbol, range, points, source, is_mock:false, fetchedAt:new Date().toISOString() };
+      if (!points.some(p => [p.open, p.high, p.low].every(value => Number.isFinite(value) && value > 0)
+        && p.high >= Math.max(p.open, p.value) && p.low <= Math.min(p.open, p.value)
+        && Number.isFinite(p.volume) && p.volume >= 0)) {
+        partial ??= result;
+        continue;
+      }
       const temp = file + '.' + require('node:crypto').randomUUID() + '.tmp';
       try {
         await fs.promises.mkdir(folder, {recursive:true});
@@ -187,6 +208,7 @@ async function readHistory(symbol, range) {
     } catch (error) { console.warn('历史行情', source, key, error.cause?.code || error.message); }
   }
   if (saved) return {...saved, symbol, mode:'offline'};
+  if (partial) return {...partial, mode:'live'};
   const candidates = [];
   for (const other of ['1D','daily','weekly'].filter(value => value !== range)) {
     const otherKey = (stock ? stock.exchange + stock.code : symbol) + '-' + other;
@@ -294,7 +316,7 @@ const server = http.createServer(async (request, response) => {
     const key = symbol + '-' + range;
     if (!activeHistory.has(key)) activeHistory.set(key, readHistory(symbol, range).finally(() => activeHistory.delete(key)));
     try {
-      return json(response, 200, await activeHistory.get(key));
+      return json(response, 200, withIndicators(await activeHistory.get(key)));
     } catch (error) {
       return json(response, 503, { error: error.message });
     }
